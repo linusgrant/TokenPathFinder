@@ -13,6 +13,12 @@ HIGHLIGHTS = {
     "low": "relies on thin pools and narrative bridges",
 }
 
+POOL_TIERS = {
+    "stable": 0.0005,
+    "balanced": 0.003,
+    "volatile": 0.01,
+}
+
 
 def build_path(length: int = 4) -> List[str]:
     """Assemble a plausible token path that flips between on-chain and narrative hops."""
@@ -27,6 +33,13 @@ def build_path(length: int = 4) -> List[str]:
 def annotate_path(path: List[str]) -> List[str]:
     """Attach short highlights to each hop so the output feels narrative."""
     return [f"{token}: {random.choice(list(HIGHLIGHTS.values()))}" for token in path]
+
+
+def select_fee_tier() -> str:
+    """Pick a mock fee tier to annotate each report with a texture cue."""
+    tier = random.choice(list(POOL_TIERS.keys()))
+    fee = POOL_TIERS[tier]
+    return f"{tier.capitalize()} tier ({fee * 100:.3f}% fee)"
 
 
 def sample_report(length: int = 4) -> str:
