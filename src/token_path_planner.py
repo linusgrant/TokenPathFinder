@@ -46,6 +46,7 @@ def sample_report(length: int = 4) -> str:
     """Create a simple textual report for a single token path."""
     path = build_path(length)
     highlights = annotate_path(path)
+    highlights.append(f"Fee tier: {select_fee_tier()}")
     return "\n".join(highlights)
 
 
