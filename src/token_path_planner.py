@@ -3,6 +3,11 @@
 import random
 from typing import List
 
+try:
+    from config import DEFAULTS
+except ImportError:  # allow direct module runs
+    from .config import DEFAULTS
+
 TOKENS = [
     "ETH", "DAI", "USDC", "WBTC", "UNI", "LINK", "AAVE", "SUSHI", "CRV", "FRAX",
 ]
@@ -53,7 +58,7 @@ def sample_report(length: int = 4) -> str:
 def main() -> None:
     """Generate a few token path snippets and print them."""
     print("Token Path Pathfinder report:\n")
-    for rank in range(3):
+    for rank in range(DEFAULTS.get("report_count", 3)):
         print(f"Path #{rank + 1}")
         print(sample_report(length=5))
         print("---")
