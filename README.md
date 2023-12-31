@@ -16,3 +16,7 @@ Token Path Pathfinder is a solo experiment in mimicking the early stages of a We
 1. Flesh out the random path generator with more constraints.
 2. Add a lightweight reporting template for sharing token path stories.
 3. Capture an initial milestone write-up in `docs/diary.md`.
+
+## Usage
+1. `python src/token_path_planner.py` to see a handful of simulated token paths.
+2. Update `src/config.py` with new defaults before rerunning if you want more spots or longer stories.
